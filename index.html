@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연디 | 콘텐츠 기획자</title>
+    <!-- CSS 파일 연결: 디자인 요소를 포함합니다. -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 웹 폰트 적용 (Pretendard): 깔끔하고 전문적인 느낌을 주는 폰트입니다. -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+</head>
+<body>
+
+    <!-- 내비게이션 바 -->
+    <header id="navbar">
+        <div class="container">
+            <h1 class="logo"><a href="#hero">YEONDI</a></h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about">About Me</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 첫 화면 (Hero Section) -->
+    <!-- 클래스명 fade-in은 자바스크립트로 부드럽게 나타나는 효과를 주기 위함입니다. -->
+    <section id="hero" class="hero fade-in">
+        <div class="container hero-content">
+            <h2 class="hero-title">안녕하세요, <br>콘텐츠 기획자 <span>연디</span>입니다.</h2>
+            <p class="hero-subtitle">기획과 콘텐츠를 연결해, 정보를 더 명확하고 보기 쉽게 정리합니다.</p>
+            <a href="#about" class="btn">알아보기</a>
+        </div>
+    </section>
+
+    <!-- 자기소개 (About Me) -->
+    <section id="about" class="section fade-in">
+        <div class="container about-content">
+            <h3 class="section-title">About <span>Me</span></h3>
+            <div class="about-text">
+                <p>
+                    연디는 콘텐츠 기획, 교육자료 정리, 문서 구성, 디자인 기획을 바탕으로<br>
+                    <strong>복잡한 내용을 쉽게 풀어내고, 전달력 있는 형태로 구조화</strong>하는 일을 합니다.
+                </p>
+                <p>
+                    깔끔한 정리와 정확한 표현을 중요하게 생각하며,<br>
+                    실무에 바로 활용할 수 있는 결과물을 만드는 것을 지향합니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 강점 및 역량 (Skills / Work) -->
+    <section id="skills" class="section bg-light fade-in">
+        <div class="container pb-container">
+            <h3 class="section-title">Skills & <span>Work</span></h3>
+            
+            <div class="skills-wrapper">
+                <!-- 강점 영역 -->
+                <div class="strength-box">
+                    <h4>핵심 강점</h4>
+                    <ul class="tag-list">
+                        <li>기획력</li>
+                        <li>정리력</li>
+                        <li>전달력</li>
+                    </ul>
+                </div>
+
+                <!-- 주요 업무 영역 -->
+                <div class="work-box">
+                    <h4>주요 역량</h4>
+                    <ul class="check-list">
+                        <li><span>✔</span> 콘텐츠 기획</li>
+                        <li><span>✔</span> 교육자료 및 교안용 문구 정리</li>
+                        <li><span>✔</span> 문서 구성 및 정보 구조화</li>
+                        <li><span>✔</span> 디자인 기획</li>
+                        <li><span>✔</span> 제안서 및 소개자료 정리</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 포트폴리오 및 경력 (Portfolio / Experience) -->
+    <section id="experience" class="section fade-in">
+        <div class="container">
+            <h3 class="section-title"><span>Experience</span></h3>
+            <div class="exp-card">
+                <p class="exp-desc">
+                    다양한 교육 및 콘텐츠 관련 작업에서 
+                    주제를 이해하기 쉽게 정리하고, 문장과 구조를 다듬어
+                    사용자에게 <strong>전달력 높은 결과물</strong>로 완성하는 역할을 해왔습니다.
+                </p>
+                <p class="exp-subdesc">
+                    복잡한 원천 정보를 직관적인 구성으로 제안하여 목표를 달성할 수 있도록 돕습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 (Contact) -->
+    <section id="contact" class="section bg-dark fade-in">
+        <div class="container contact-container">
+            <h3 class="section-title"><span>Contact</span></h3>
+            <p class="contact-desc">프로젝트 문의나 협업 제안은 언제든 환영합니다.</p>
+            
+            <div class="contact-info">
+                <a href="mailto:your@email.com" class="contact-link">📧 your@email.com</a>
+            </div>
+
+            <!-- 링크 영역 (블로그, 인스타, 포트폴리오 등) -->
+            <div class="social-links">
+                <a href="#" class="btn-outline">Blog</a>
+                <a href="#" class="btn-outline">Instagram</a>
+                <a href="#" class="btn-outline">Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Yeondi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 자바스크립트 파일 연결: 애니메이션 등 동적 기능을 포함합니다. -->
+    <script src="script.js"></script>
+</body>
+</html>
