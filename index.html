@@ -4,12 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>연디 | 콘텐츠 기획자</title>
-    <!-- CSS 파일 연결: 디자인 요소를 포함합니다. -->
     <link rel="stylesheet" href="style.css">
-    <!-- 웹 폰트 적용 (Pretendard): 깔끔하고 전문적인 느낌을 주는 폰트입니다. -->
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 </head>
 <body>
+
+    <!-- 스크롤 진행 바 -->
+    <div id="scroll-progress"></div>
+
+    <!-- 커스텀 커서 -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
 
     <!-- 내비게이션 바 -->
     <header id="navbar">
@@ -19,57 +24,117 @@
                 <ul class="nav-links">
                     <li><a href="#about">About Me</a></li>
                     <li><a href="#skills">Skills</a></li>
+                    <li><a href="#works">Works</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
+            <button class="hamburger" id="hamburger" aria-label="메뉴 열기">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </header>
 
-    <!-- 첫 화면 (Hero Section) -->
-    <!-- 클래스명 fade-in은 자바스크립트로 부드럽게 나타나는 효과를 주기 위함입니다. -->
-    <section id="hero" class="hero fade-in">
+    <!-- 모바일 풀스크린 메뉴 -->
+    <div class="mobile-menu" id="mobile-menu">
+        <ul>
+            <li><a href="#about" class="mobile-link">About Me</a></li>
+            <li><a href="#skills" class="mobile-link">Skills</a></li>
+            <li><a href="#works" class="mobile-link">Works</a></li>
+            <li><a href="#experience" class="mobile-link">Experience</a></li>
+            <li><a href="#contact" class="mobile-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
         <div class="container hero-content">
-            <h2 class="hero-title">안녕하세요, <br>콘텐츠 기획자 <span>연디</span>입니다.</h2>
-            <p class="hero-subtitle">기획과 콘텐츠를 연결해, 정보를 더 명확하고 보기 쉽게 정리합니다.</p>
-            <a href="#about" class="btn">알아보기</a>
+            <div class="hero-text">
+                <p class="hero-tag">✦ Content Planner</p>
+                <h2 class="hero-title">
+                    안녕하세요,<br>
+                    <span id="typing-text"></span><span class="cursor-blink">|</span>
+                </h2>
+                <p class="hero-subtitle">기획과 콘텐츠를 연결해, 정보를 더 명확하고 보기 쉽게 정리합니다.</p>
+                <div class="hero-buttons">
+                    <a href="#works" class="btn">포트폴리오 보기</a>
+                    <a href="#contact" class="btn-ghost">연락하기</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="profile-card">
+                    <div class="profile-img"><span>YD</span></div>
+                    <p class="profile-name">Yeondi</p>
+                    <p class="profile-role">콘텐츠 기획자</p>
+                    <div class="profile-dots">
+                        <span class="pdot active"></span>
+                        <span class="pdot"></span>
+                        <span class="pdot"></span>
+                    </div>
+                </div>
+                <div class="floating-tag tag-1">📋 기획</div>
+                <div class="floating-tag tag-2">✍️ 콘텐츠</div>
+                <div class="floating-tag tag-3">🎨 디자인</div>
+            </div>
         </div>
+        <a href="#about" class="scroll-arrow" aria-label="아래로 스크롤">
+            <span></span>
+        </a>
     </section>
 
-    <!-- 자기소개 (About Me) -->
+    <!-- About Me -->
     <section id="about" class="section fade-in">
-        <div class="container about-content">
-            <h3 class="section-title">About <span>Me</span></h3>
-            <div class="about-text">
-                <p>
-                    연디는 콘텐츠 기획, 교육자료 정리, 문서 구성, 디자인 기획을 바탕으로<br>
-                    <strong>복잡한 내용을 쉽게 풀어내고, 전달력 있는 형태로 구조화</strong>하는 일을 합니다.
-                </p>
-                <p>
-                    깔끔한 정리와 정확한 표현을 중요하게 생각하며,<br>
-                    실무에 바로 활용할 수 있는 결과물을 만드는 것을 지향합니다.
-                </p>
+        <div class="container">
+            <div class="about-content">
+                <h3 class="section-title">About <span>Me</span></h3>
+                <div class="about-text">
+                    <p>
+                        연디는 콘텐츠 기획, 교육자료 정리, 문서 구성, 디자인 기획을 바탕으로<br>
+                        <strong>복잡한 내용을 쉽게 풀어내고, 전달력 있는 형태로 구조화</strong>하는 일을 합니다.
+                    </p>
+                    <p>
+                        깔끔한 정리와 정확한 표현을 중요하게 생각하며,<br>
+                        실무에 바로 활용할 수 있는 결과물을 만드는 것을 지향합니다.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 강점 및 역량 (Skills / Work) -->
+    <!-- Skills -->
     <section id="skills" class="section bg-light fade-in">
-        <div class="container pb-container">
+        <div class="container">
             <h3 class="section-title">Skills & <span>Work</span></h3>
-            
             <div class="skills-wrapper">
-                <!-- 강점 영역 -->
                 <div class="strength-box">
                     <h4>핵심 강점</h4>
-                    <ul class="tag-list">
-                        <li>기획력</li>
-                        <li>정리력</li>
-                        <li>전달력</li>
-                    </ul>
+                    <div class="skill-item">
+                        <div class="skill-label"><span class="skill-icon">💡</span><span>기획력</span></div>
+                        <div class="skill-dots">
+                            <span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label"><span class="skill-icon">📐</span><span>정리력</span></div>
+                        <div class="skill-dots">
+                            <span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label"><span class="skill-icon">📢</span><span>전달력</span></div>
+                        <div class="skill-dots">
+                            <span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot"></span>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label"><span class="skill-icon">🎨</span><span>디자인 감각</span></div>
+                        <div class="skill-dots">
+                            <span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot filled"></span><span class="sdot"></span>
+                        </div>
+                    </div>
                 </div>
-
-                <!-- 주요 업무 영역 -->
                 <div class="work-box">
                     <h4>주요 역량</h4>
                     <ul class="check-list">
@@ -84,34 +149,92 @@
         </div>
     </section>
 
-    <!-- 포트폴리오 및 경력 (Portfolio / Experience) -->
-    <section id="experience" class="section fade-in">
+    <!-- Works / Portfolio -->
+    <section id="works" class="section fade-in">
         <div class="container">
-            <h3 class="section-title"><span>Experience</span></h3>
-            <div class="exp-card">
-                <p class="exp-desc">
-                    다양한 교육 및 콘텐츠 관련 작업에서 
-                    주제를 이해하기 쉽게 정리하고, 문장과 구조를 다듬어
-                    사용자에게 <strong>전달력 높은 결과물</strong>로 완성하는 역할을 해왔습니다.
-                </p>
-                <p class="exp-subdesc">
-                    복잡한 원천 정보를 직관적인 구성으로 제안하여 목표를 달성할 수 있도록 돕습니다.
-                </p>
+            <h3 class="section-title">Works & <span>Portfolio</span></h3>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="planning">기획</button>
+                <button class="filter-btn" data-filter="education">교안</button>
+                <button class="filter-btn" data-filter="design">디자인</button>
+            </div>
+            <div class="works-grid">
+                <div class="work-card fade-in" data-category="planning">
+                    <div class="work-thumb planning"><span>📋</span></div>
+                    <div class="work-overlay"><p>콘텐츠 전략 수립 및 구성안 기획</p><span class="work-tag">기획</span></div>
+                    <div class="work-info"><h5>콘텐츠 기획안</h5><p>주제 분석부터 전달 구조까지</p></div>
+                </div>
+                <div class="work-card fade-in" data-category="education">
+                    <div class="work-thumb education"><span>📚</span></div>
+                    <div class="work-overlay"><p>학습 목표에 맞춘 교안 문구 정리</p><span class="work-tag">교안</span></div>
+                    <div class="work-info"><h5>교육 자료 정리</h5><p>직관적인 학습 흐름 구성</p></div>
+                </div>
+                <div class="work-card fade-in" data-category="design">
+                    <div class="work-thumb design"><span>🎨</span></div>
+                    <div class="work-overlay"><p>브랜드 아이덴티티 기반 디자인 기획</p><span class="work-tag">디자인</span></div>
+                    <div class="work-info"><h5>디자인 기획</h5><p>시각적 구조와 레이아웃 설계</p></div>
+                </div>
+                <div class="work-card fade-in" data-category="planning">
+                    <div class="work-thumb planning"><span>📝</span></div>
+                    <div class="work-overlay"><p>설득력 있는 제안서 구성 및 정리</p><span class="work-tag">기획</span></div>
+                    <div class="work-info"><h5>제안서 & 소개자료</h5><p>목적에 맞는 문서 구성</p></div>
+                </div>
+                <div class="work-card fade-in" data-category="education">
+                    <div class="work-thumb education"><span>✍️</span></div>
+                    <div class="work-overlay"><p>복잡한 정보를 단순하게 재구성</p><span class="work-tag">교안</span></div>
+                    <div class="work-info"><h5>정보 구조화</h5><p>복잡한 내용의 명확한 전달</p></div>
+                </div>
+                <div class="work-card fade-in" data-category="design">
+                    <div class="work-thumb design"><span>💼</span></div>
+                    <div class="work-overlay"><p>목적에 맞는 비주얼 커뮤니케이션</p><span class="work-tag">디자인</span></div>
+                    <div class="work-info"><h5>비주얼 커뮤니케이션</h5><p>데이터 시각화 및 인포그래픽</p></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 연락처 (Contact) -->
+    <!-- Experience Timeline -->
+    <section id="experience" class="section bg-light fade-in">
+        <div class="container">
+            <h3 class="section-title"><span>Experience</span></h3>
+            <div class="timeline">
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-card">
+                        <span class="timeline-date">2024 — 현재</span>
+                        <h5>콘텐츠 기획 & 문서 구조화</h5>
+                        <p>교육 콘텐츠 기획부터 문서 구성까지, 복잡한 정보를 전달력 있는 형태로 재구성하는 작업을 수행하고 있습니다.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-date">2023</span>
+                        <h5>교안 및 교육자료 제작</h5>
+                        <p>학습 목표에 맞춘 교안 문구 정리 및 교육자료 구성. 직관적인 흐름으로 학습 효과를 높였습니다.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-card">
+                        <span class="timeline-date">2022</span>
+                        <h5>디자인 기획 & 제안서 작성</h5>
+                        <p>브랜드 아이덴티티 기반 디자인 기획과 설득력 있는 제안서 및 소개자료 정리 작업을 진행했습니다.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
     <section id="contact" class="section bg-dark fade-in">
         <div class="container contact-container">
             <h3 class="section-title"><span>Contact</span></h3>
             <p class="contact-desc">프로젝트 문의나 협업 제안은 언제든 환영합니다.</p>
-            
             <div class="contact-info">
                 <a href="mailto:your@email.com" class="contact-link">📧 your@email.com</a>
             </div>
-
-            <!-- 링크 영역 (블로그, 인스타, 포트폴리오 등) -->
             <div class="social-links">
                 <a href="#" class="btn-outline">Blog</a>
                 <a href="#" class="btn-outline">Instagram</a>
@@ -120,14 +243,12 @@
         </div>
     </section>
 
-    <!-- 푸터 -->
     <footer>
         <div class="container">
             <p>&copy; 2026 Yeondi. All rights reserved.</p>
         </div>
     </footer>
 
-    <!-- 자바스크립트 파일 연결: 애니메이션 등 동적 기능을 포함합니다. -->
     <script src="script.js"></script>
 </body>
 </html>
